@@ -69,6 +69,12 @@ input,select{font:16px "Alegreya Sans",sans-serif;min-height:46px;padding:10px 1
 .review .card img{width:100%;height:150px;object-fit:cover;display:block;background:var(--plate)}
 .review .card div{padding:10px 12px;font-size:15px}
 .review .you{color:var(--bad)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.li h3{font:600 17px/1.25 "Alegreya Sans",sans-serif;margin:0 0 8px}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ph a{display:block;aspect-ratio:4/3;background:var(--plate);border-radius:8px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .list{columns:2 300px;column-gap:28px;margin-top:6px}
 .list div{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
 .list small{color:var(--red2);font-weight:700;display:block}
@@ -254,8 +260,9 @@ function renderEnd() {
 
 /* ---------- list ---------- */
 function renderList() {
-  app.innerHTML = `<h2 style="font-size:26px;margin:0 0 6px">Llistat d'obres (${W.length})</h2><p class="hint" style="margin-top:0">La identificació ha d'incloure el nom i el període.</p>` +
-    PERIODS.map(p => `<h2 style="font-size:20px;margin:24px 0 4px;color:var(--red2)">${esc(p)}</h2><div class="list">${W.filter(w => w.period === p).map(w => `<div>${esc(w.name)}</div>`).join('')}</div>`).join('');
+  const item = w => `<article class="li"><h3>${esc(w.name)}</h3><div class="ph">${w.images.map((im, i) => `<a href="${esc(im.page)}" target="_blank" rel="noopener" title="Foto ${i + 1} · ${esc(im.credit || '')}"><img src="${esc(im.src)}" alt="${esc(w.name)}, foto ${i + 1}" loading="lazy"></a>`).join('')}</div></article>`;
+  app.innerHTML = `<h2 style="font-size:26px;margin:0 0 6px">Llistat d'obres (${W.length})</h2><p class="hint" style="margin-top:0">La identificació ha d'incloure el nom i el període. Toca una foto per veure-la a Wikimedia Commons.</p>` +
+    PERIODS.map(p => `<h2 style="font-size:20px;margin:28px 0 8px;color:var(--red2)">${esc(p)}</h2><div class="lg">${W.filter(w => w.period === p).map(item).join('')}</div>`).join('');
 }
 
 /* if a Commons photo fails to load, swap in a spare photo of the same work */
