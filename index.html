@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test d'obres d'art</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Test d'obres d'art</h1>
+  <nav>
+    <button data-view="estudi" class="tab active">📚 Estudi</button>
+    <button data-view="test" class="tab">❓ Test</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ESTUDI -->
+  <section id="estudi" class="view active">
+    <div class="toolbar">
+      <input id="cerca" type="search" placeholder="Cerca una obra…">
+      <div id="filtres-estudi" class="chips"></div>
+    </div>
+    <div id="llista"></div>
+  </section>
+
+  <!-- TEST -->
+  <section id="test" class="view">
+    <div id="config-test" class="card">
+      <h2>Configura el test</h2>
+      <p>Tria els períodes que vols practicar:</p>
+      <div id="filtres-test" class="chips"></div>
+      <label class="check"><input type="checkbox" id="demana-periode" checked> Demana també el període</label>
+      <label class="check"><input type="checkbox" id="nomes-errors"> Només obres que he fallat</label>
+      <button id="comenca" class="primary">Comença</button>
+      <p id="info-pool" class="muted"></p>
+    </div>
+
+    <div id="joc" class="card hidden">
+      <div class="marcador">
+        <span id="progres"></span>
+        <span id="punts"></span>
+        <button id="sortir" class="link">Acabar</button>
+      </div>
+      <h2>Quina obra és aquesta?</h2>
+      <div class="img-test"><img id="img-test" alt="Obra a identificar"></div>
+      <form id="form-resposta" autocomplete="off">
+        <input id="resposta" list="noms" placeholder="Escriu el nom de l'obra…">
+        <datalist id="noms"></datalist>
+        <select id="resposta-periode"></select>
+        <button type="submit" class="primary">Comprova</button>
+        <button type="button" id="no-ho-se" class="secondary">No ho sé</button>
+      </form>
+      <div id="feedback" class="hidden"></div>
+    </div>
+
+    <div id="resultat" class="card hidden"></div>
+  </section>
+</main>
+
+<div id="lightbox" class="hidden"><img alt=""><span class="tanca">✕</span></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
