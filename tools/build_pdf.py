@@ -54,5 +54,5 @@ for w in W:
     c.setFillColorRGB(0.1, 0.1, 0.1); c.setFont("DVB", 16); c.drawString(M, yb, w["name"])
     c.setFont("DV", 11); c.setFillColorRGB(0.56, 0.11, 0.08); c.drawString(M, yb - 7 * mm, w["period"])
     c.setFont("DV", 8); c.setFillColorRGB(0.35, 0.35, 0.35)
-    c.drawString(M, M, "Fotos: Wikimedia Commons (autoria i llicencia indicades sota cada imatge).")
+    c.drawString(M, M, "Fotos: Wikimedia Commons (autoria i llicència indicades sota cada imatge).")
 c.save(); print("pages", c.getPageNumber(), out)
